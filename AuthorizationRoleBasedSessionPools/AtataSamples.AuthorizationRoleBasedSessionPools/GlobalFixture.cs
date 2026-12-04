@@ -37,11 +37,13 @@ public sealed class GlobalFixture : AtataGlobalFixture
         // Admin users will be able to login successfully.
         ConcurrentQueue<UserCredentials> regularUserCredentials = new([
             new("user1@mail.com", "abc123"),
-            new("user2@mail.com", "abc123")]);
+            new("user2@mail.com", "abc123")
+        ]);
 
         ConcurrentQueue<UserCredentials> adminUserCredentials = new([
             new("admin@mail.com", "abc123"),
-            new("jane.smith@mail.com", "abc123")]);
+            new("jane.smith@mail.com", "abc123")
+        ]);
 
         // Configure session pool for regular users on global AtataContext.
         builder.Sessions.AddWebDriver(sessionBuilder =>

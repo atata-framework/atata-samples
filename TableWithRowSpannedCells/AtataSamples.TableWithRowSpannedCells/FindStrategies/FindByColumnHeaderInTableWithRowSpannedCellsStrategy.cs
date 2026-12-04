@@ -63,16 +63,18 @@ public class FindByColumnHeaderInTableWithRowSpannedCellsStrategy : IComponentSc
         var headers = GetHeaderCells(row);
         var cells = GetCellsOfRowWithSpannedCells(row);
 
-        return [.. headers.Select((header, index) =>
-        {
-            string? cellRowSpanValue = cells.ElementAtOrDefault(index)?.GetAttribute("rowspan")?.Trim();
-
-            return new ColumnInfo
+        return [
+            .. headers.Select((header, index) =>
             {
-                HeaderName = header.Text,
-                HasRowSpan = !string.IsNullOrEmpty(cellRowSpanValue) && cellRowSpanValue != "1"
-            };
-        })];
+                string? cellRowSpanValue = cells.ElementAtOrDefault(index)?.GetAttribute("rowspan")?.Trim();
+
+                return new ColumnInfo
+                {
+                    HeaderName = header.Text,
+                    HasRowSpan = !string.IsNullOrEmpty(cellRowSpanValue) && cellRowSpanValue != "1"
+                };
+            })
+        ];
     }
 
     private ReadOnlyCollection<IWebElement> GetHeaderCells(IWebElement row) =>

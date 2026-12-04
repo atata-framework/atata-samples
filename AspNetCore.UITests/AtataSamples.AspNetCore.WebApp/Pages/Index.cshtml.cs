@@ -2,6 +2,6 @@
 
 namespace AtataSamples.AspNetCore.WebApp.Pages;
 
-public class IndexModel : PageModel
+public sealed class IndexModel : PageModel
 {
 }

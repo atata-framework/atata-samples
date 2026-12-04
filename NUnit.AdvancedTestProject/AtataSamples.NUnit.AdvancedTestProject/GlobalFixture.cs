@@ -36,7 +36,7 @@ public sealed class GlobalFixture : AtataGlobalFixture
                     "disable-search-engine-choice-screen")
                 .WithArtifactsAsDownloadDirectory())
             .UseDriver(_config!.WebDriverAlias)
-            .UseBaseUrl(_config!.BaseUrl));
+            .UseBaseUrl(_config.BaseUrl));
     }
 
     protected override void ConfigureGlobalAtataContext(AtataContextBuilder builder)
