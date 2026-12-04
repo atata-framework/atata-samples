@@ -1,6 +1,7 @@
 ﻿namespace AtataSamples.CsvDataSource;
 
-public sealed record class AdditionModel
+[CsvRecord]
+public sealed partial record class AdditionModel
 {
     public int Value1 { get; set; }
 

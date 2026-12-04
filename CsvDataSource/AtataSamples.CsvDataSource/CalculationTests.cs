@@ -3,7 +3,7 @@
 public sealed class CalculationTests : AtataTestSuite
 {
     public static IEnumerable<TestCaseData> AdditionModels =>
-        CsvSource.Get<AdditionModel>("addition-models.csv", expectedResultType: typeof(int));
+        CsvSource.Get<AdditionModel, int>("addition-models.csv");
 
     [TestCaseSource(nameof(AdditionModels))]
     public int Addition(AdditionModel model) =>

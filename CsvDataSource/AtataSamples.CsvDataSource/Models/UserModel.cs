@@ -1,6 +1,7 @@
 ﻿namespace AtataSamples.CsvDataSource;
 
-public sealed class UserModel
+[CsvRecord]
+public sealed partial record class UserModel
 {
     public string FirstName { get; set; }
 
